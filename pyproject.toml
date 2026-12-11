@@ -1,11 +1,10 @@
 [project]
-name = "dpr-simulator"
+name = "dpr-ai-simulator"
 version = "0.1.0"
-description = "AI-powered simulation of Indonesian Parliament (DPR) processes"
+description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14.3"
 dependencies = [
-    "gradio>=6.4.0",
     "langchain>=1.2.7",
     "langchain-core>=1.2.7",
     "langchain-openai>=1.1.7",

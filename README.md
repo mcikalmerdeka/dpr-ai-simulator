@@ -1,21 +1,3 @@
----
-title: DPR AI Simulator
-emoji: 🏛️
-colorFrom: blue
-colorTo: green
-sdk: gradio
-sdk_version: 6.4.0
-app_file: main.py
-pinned: false
-license: mit
-short_description: Simulate DPR process using AI agents
-tags:
-  - langchain
-  - dpr simulator
-  - ai
-  - experiment
----
-
 # 🏛️ DPR AI Simulator
 
 ![DPR AI Simulator](assets/project_header.png)
@@ -23,8 +5,6 @@ tags:
 **Simulasi berbasis AI untuk proses Dewan Perwakilan Rakyat (DPR) Indonesia**
 
 Proyek eksperimen untuk mensimulasikan fungsi DPR menggunakan AI agents, menunjukkan potensi efisiensi dibandingkan dengan sistem konvensional yang menghabiskan triliunan rupiah APBN setiap tahunnya.
-
-Coba proyeknya disini: [Hugging Face Spaces](https://huggingface.co/spaces/mcikalmerdeka/dpr-simulator)
 
 ## 🎯 Tujuan Proyek
 

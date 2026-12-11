@@ -166,9 +166,6 @@ dpr-simulator/
 │   └── ui/
 │       ├── __init__.py              # Exports launch_app
 │       └── app.py                   # Gradio UI: create_app(), process_aspirasi_async/sync
-├── .github/
-│   └── workflows/
-│       └── sync.yml                 # GitHub Actions: sync to Hugging Face Spaces
 └── .cursor/
     └── rules/
         └── development-agent-rules.mdc  # Cursor IDE rules for AI coding agents
@@ -372,15 +369,7 @@ Using `gpt-4.1-nano` (default):
 | **UI level**       | Try/except around entire pipeline; display error in chatbot with ❌ prefix                                                   |
 | **Logging**        | Structured logging with `logging.getLogger("dpr_simulator.{module}")`; debug-level token usage, info-level stage transitions |
 
-## 14. Deployment
-
-**Primary target:** [Hugging Face Spaces](https://huggingface.co/spaces/mcikalmerdeka/dpr-simulator)
-
-- SDK: Gradio
-- Entry point: `main.py`
-- Sync via GitHub Actions (`.github/workflows/sync.yml`)
-
-**Local development:**
+## 14. Running Locally
 
 ```bash
 uv sync
@@ -412,7 +401,6 @@ Log output: `logs/app.log` (file) + stdout (console, via Gradio).
 | Cost Tracking    | ✅ Done | Per-call and total cost calculation with USD and IDR display             |
 | Example Data     | ✅ Done | 7 pre-loaded aspiration examples                                         |
 | Logging          | ✅ Done | Structured logging across all modules                                    |
-| HF Spaces Deploy | ✅ Done | Live deployment with GitHub Actions sync                                 |
 
 ## 17. Decision Log
 
@@ -426,11 +414,11 @@ Log output: `logs/app.log` (file) + stdout (console, via Gradio).
 | Member Naming      | `Anggota_DPR_{id}`                | Real names (fictional), UUIDs | Deterministic, no cultural bias, easy debugging                                          |
 | Council Simulation | Single LLM call with full context | Multi-agent debate loop       | 1 call vs N calls = massive cost savings; LLM can simulate multiple personas effectively |
 | Language           | Indonesian (prompts + UI)         | English                       | Target audience is Indonesian citizens; political quotes must feel authentic             |
-| API Key Input      | UI per-session                    | .env file                     | Security: no keys in repo, no disk persistence in shared environments (HF Spaces)        |
+| API Key Input      | UI per-session                    | .env file                     | Security: no keys in repo, no disk persistence in shared environments                    |
 | Data Persistence   | None (in-memory)                  | SQLite, PostgreSQL            | Stateless by design; each request is independent, no user accounts                       |
 
 ## 18. Project Status
 
-**This project is complete.** All core functionality has been implemented, tested, and deployed. No further upgrades or new features are planned.
+**This project is complete.** All core functionality has been implemented and tested. No further upgrades or new features are planned.
 
 The system is stable and ready for use as-is. Any future changes would be limited to maintenance (dependency updates, bug fixes) rather than feature expansion.
