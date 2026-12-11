@@ -20,3 +20,8 @@ others/
 
 # Logs directory
 logs/
+
+# AXIOM
+.agents/
+.env.axiom
+opencode.json
