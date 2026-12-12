@@ -1,0 +1,364 @@
+{
+  "commissions": [
+    {
+      "id": "Komisi I",
+      "name": "Komisi I",
+      "scope": [
+        "Pertahanan",
+        "Luar Negeri",
+        "Komunikasi dan Informatika",
+        "Intelijen"
+      ],
+      "partners": [
+        "Kementerian Pertahanan",
+        "Kementerian Luar Negeri",
+        "Kementerian Komunikasi dan Digital",
+        "TNI (AD, AL, AU)",
+        "Badan Intelijen Negara (BIN)",
+        "Badan Siber dan Sandi Negara (BSSN)",
+        "Lemhannas",
+        "Bakamla",
+        "Wantannas",
+        "Dewan Pers",
+        "Komisi Penyiaran Indonesia (KPI)",
+        "Komisi Informasi Pusat",
+        "Lembaga Sensor Film"
+      ],
+      "categories": [
+        "Teknologi",
+        "Pertahanan"
+      ]
+    },
+    {
+      "id": "Komisi II",
+      "name": "Komisi II",
+      "scope": [
+        "Pemerintah Dalam Negeri",
+        "Pertanahan",
+        "Pemberdayaan Aparatur"
+      ],
+      "partners": [
+        "Kementerian Dalam Negeri",
+        "Kementerian PAN-RB",
+        "Kementerian ATR/BPN",
+        "KPU",
+        "DKPP",
+        "Bawaslu",
+        "Ombudsman RI",
+        "BKN",
+        "LAN",
+        "ANRI",
+        "Otorita IKN",
+        "BNPP"
+      ],
+      "categories": []
+    },
+    {
+      "id": "Komisi III",
+      "name": "Komisi III",
+      "scope": [
+        "Penegakan Hukum"
+      ],
+      "partners": [
+        "Kejaksaan Agung",
+        "Kepolisian RI",
+        "KPK",
+        "PPATK",
+        "BNN",
+        "Mahkamah Agung",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial"
+      ],
+      "categories": [
+        "Hukum"
+      ]
+    },
+    {
+      "id": "Komisi IV",
+      "name": "Komisi IV",
+      "scope": [
+        "Pertanian",
+        "Kehutanan",
+        "Kelautan"
+      ],
+      "partners": [
+        "Kementerian Pertanian",
+        "Kementerian Kehutanan",
+        "Kementerian Kelautan dan Perikanan",
+        "Bulog",
+        "BRGM",
+        "Badan Pangan Nasional",
+        "Badan Karantina Indonesia"
+      ],
+      "categories": [
+        "Pertanian",
+        "Kelautan",
+        "Lingkungan"
+      ]
+    },
+    {
+      "id": "Komisi V",
+      "name": "Komisi V",
+      "scope": [
+        "Infrastruktur",
+        "Perhubungan"
+      ],
+      "partners": [
+        "Kementerian Pekerjaan Umum",
+        "Kementerian Perumahan dan Kawasan Pemukiman",
+        "Kementerian Perhubungan",
+        "Kementerian Desa dan PDT",
+        "Kementerian Transmigrasi",
+        "BMKG",
+        "Basarnas"
+      ],
+      "categories": [
+        "Infrastruktur"
+      ]
+    },
+    {
+      "id": "Komisi VI",
+      "name": "Komisi VI",
+      "scope": [
+        "Perdagangan",
+        "Kawasan Perdagangan dan Pengawasan Persaingan Usaha",
+        "BUMN"
+      ],
+      "partners": [
+        "Kementerian Perdagangan",
+        "Kementerian Koperasi",
+        "Danantara",
+        "BPKN",
+        "KPPU",
+        "BP Batam",
+        "BPK Sabang",
+        "Dekopin"
+      ],
+      "categories": [
+        "Ekonomi",
+        "Perdagangan"
+      ]
+    },
+    {
+      "id": "Komisi VII",
+      "name": "Komisi VII",
+      "scope": [
+        "Perindustrian",
+        "UMKM",
+        "Ekonomi Kreatif",
+        "Pariwisata"
+      ],
+      "partners": [
+        "Kementerian Perindustrian",
+        "Kementerian Pariwisata",
+        "Kementerian Ekonomi Kreatif",
+        "Kementerian UMKM",
+        "BSN",
+        "LPP RRI",
+        "LPP TVRI",
+        "LKBN Antara"
+      ],
+      "categories": [
+        "Ekonomi",
+        "Industri",
+        "Pariwisata"
+      ]
+    },
+    {
+      "id": "Komisi VIII",
+      "name": "Komisi VIII",
+      "scope": [
+        "Agama",
+        "Sosial",
+        "Pemberdayaan Perempuan dan Perlindungan Anak"
+      ],
+      "partners": [
+        "Kementerian Agama",
+        "Kementerian Sosial",
+        "Kementerian PPPA",
+        "Kementerian Haji dan Umrah",
+        "BNPB",
+        "KPAI",
+        "Baznas",
+        "BWI",
+        "BPKH"
+      ],
+      "categories": [
+        "Sosial"
+      ]
+    },
+    {
+      "id": "Komisi IX",
+      "name": "Komisi IX",
+      "scope": [
+        "Kesehatan",
+        "Ketenagakerjaan",
+        "Jaminan Sosial"
+      ],
+      "partners": [
+        "Kementerian Kesehatan",
+        "Kementerian Ketenagakerjaan",
+        "BNSP",
+        "Kementerian Kependudukan",
+        "Kementerian Perlindungan Pekerja Migran",
+        "BPOM",
+        "BPJS Kesehatan",
+        "BPJS Ketenagakerjaan",
+        "Badan Gizi Nasional"
+      ],
+      "categories": [
+        "Kesehatan"
+      ]
+    },
+    {
+      "id": "Komisi X",
+      "name": "Komisi X",
+      "scope": [
+        "Pendidikan",
+        "Olahraga",
+        "Sains",
+        "Teknologi"
+      ],
+      "partners": [
+        "Kementerian Pendidikan Dasar dan Menengah",
+        "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+        "Kementerian Kebudayaan",
+        "Kementerian Pemuda dan Olahraga",
+        "Perpustakaan Nasional",
+        "BRIN",
+        "BPS"
+      ],
+      "categories": [
+        "Pendidikan",
+        "Teknologi"
+      ]
+    },
+    {
+      "id": "Komisi XI",
+      "name": "Komisi XI",
+      "scope": [
+        "Keuangan",
+        "Perencanaan Pembangunan Nasional",
+        "Moneter",
+        "Sektor Jasa Keuangan"
+      ],
+      "partners": [
+        "Kementerian Keuangan",
+        "Bappenas",
+        "Bank Indonesia",
+        "OJK",
+        "LKPP",
+        "BPK",
+        "LPS",
+        "BPKP",
+        "LPEI"
+      ],
+      "categories": [
+        "Ekonomi",
+        "Keuangan"
+      ]
+    },
+    {
+      "id": "Komisi XII",
+      "name": "Komisi XII",
+      "scope": [
+        "Energi dan Sumber Daya Mineral",
+        "Lingkungan Hidup",
+        "Investasi"
+      ],
+      "partners": [
+        "Kementerian ESDM",
+        "Kementerian Lingkungan Hidup",
+        "Kementerian Investasi/BKPM",
+        "BPH Migas",
+        "SKK Migas",
+        "Dewan Energi Nasional",
+        "Bapeten",
+        "BIG"
+      ],
+      "categories": [
+        "Energi",
+        "Lingkungan"
+      ]
+    },
+    {
+      "id": "Komisi XIII",
+      "name": "Komisi XIII",
+      "scope": [
+        "Reformasi Regulasi",
+        "Hak Asasi Manusia"
+      ],
+      "partners": [
+        "Kementerian Hukum",
+        "Kementerian HAM",
+        "Kementerian Sekretariat Negara",
+        "Kementerian Imigrasi dan Pemasyarakatan",
+        "Komnas HAM",
+        "LPSK",
+        "BNPT",
+        "BPIP",
+        "Setjen DPD RI",
+        "Setjen MPR RI",
+        "Kantor Staf Presiden"
+      ],
+      "categories": [
+        "Hukum"
+      ]
+    }
+  ],
+  "category_routes": {
+    "Ekonomi": [
+      "Komisi VI",
+      "Komisi XI",
+      "Komisi VII"
+    ],
+    "Pendidikan": [
+      "Komisi X"
+    ],
+    "Kesehatan": [
+      "Komisi IX"
+    ],
+    "Infrastruktur": [
+      "Komisi V"
+    ],
+    "Pertanian": [
+      "Komisi IV"
+    ],
+    "Kelautan": [
+      "Komisi IV"
+    ],
+    "Energi": [
+      "Komisi XII"
+    ],
+    "Hukum": [
+      "Komisi III",
+      "Komisi XIII"
+    ],
+    "Teknologi": [
+      "Komisi X",
+      "Komisi I"
+    ],
+    "Sosial": [
+      "Komisi VIII"
+    ],
+    "Lingkungan": [
+      "Komisi XII",
+      "Komisi IV"
+    ],
+    "Pertahanan": [
+      "Komisi I"
+    ],
+    "Keuangan": [
+      "Komisi XI"
+    ],
+    "Industri": [
+      "Komisi VII"
+    ],
+    "Perdagangan": [
+      "Komisi VI"
+    ],
+    "Pariwisata": [
+      "Komisi VII"
+    ]
+  }
+}
