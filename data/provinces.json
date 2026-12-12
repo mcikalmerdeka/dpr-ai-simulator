@@ -1,0 +1,604 @@
+[
+  {
+    "name": "Aceh",
+    "seats": 13,
+    "dapil_count": 2,
+    "dapils": [
+      {
+        "name": "Aceh I",
+        "seats": 7
+      },
+      {
+        "name": "Aceh II",
+        "seats": 6
+      }
+    ]
+  },
+  {
+    "name": "Sumatera Utara",
+    "seats": 30,
+    "dapil_count": 3,
+    "dapils": [
+      {
+        "name": "Sumatera Utara I",
+        "seats": 10
+      },
+      {
+        "name": "Sumatera Utara II",
+        "seats": 10
+      },
+      {
+        "name": "Sumatera Utara III",
+        "seats": 10
+      }
+    ]
+  },
+  {
+    "name": "Sumatera Barat",
+    "seats": 14,
+    "dapil_count": 2,
+    "dapils": [
+      {
+        "name": "Sumatera Barat I",
+        "seats": 8
+      },
+      {
+        "name": "Sumatera Barat II",
+        "seats": 6
+      }
+    ]
+  },
+  {
+    "name": "Riau",
+    "seats": 13,
+    "dapil_count": 2,
+    "dapils": [
+      {
+        "name": "Riau I",
+        "seats": 7
+      },
+      {
+        "name": "Riau II",
+        "seats": 6
+      }
+    ]
+  },
+  {
+    "name": "Jambi",
+    "seats": 8,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Jambi",
+        "seats": 8
+      }
+    ]
+  },
+  {
+    "name": "Sumatera Selatan",
+    "seats": 17,
+    "dapil_count": 2,
+    "dapils": [
+      {
+        "name": "Sumatera Selatan I",
+        "seats": 8
+      },
+      {
+        "name": "Sumatera Selatan II",
+        "seats": 9
+      }
+    ]
+  },
+  {
+    "name": "Kepulauan Bangka Belitung",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Kepulauan Bangka Belitung",
+        "seats": 3
+      }
+    ]
+  },
+  {
+    "name": "Bengkulu",
+    "seats": 4,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Bengkulu",
+        "seats": 4
+      }
+    ]
+  },
+  {
+    "name": "Lampung",
+    "seats": 20,
+    "dapil_count": 2,
+    "dapils": [
+      {
+        "name": "Lampung I",
+        "seats": 10
+      },
+      {
+        "name": "Lampung II",
+        "seats": 10
+      }
+    ]
+  },
+  {
+    "name": "Kepulauan Riau",
+    "seats": 4,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Kepulauan Riau",
+        "seats": 4
+      }
+    ]
+  },
+  {
+    "name": "DKI Jakarta",
+    "seats": 21,
+    "dapil_count": 3,
+    "dapils": [
+      {
+        "name": "DKI Jakarta I",
+        "seats": 6
+      },
+      {
+        "name": "DKI Jakarta II",
+        "seats": 7
+      },
+      {
+        "name": "DKI Jakarta III",
+        "seats": 8
+      }
+    ]
+  },
+  {
+    "name": "Jawa Barat",
+    "seats": 91,
+    "dapil_count": 11,
+    "dapils": [
+      {
+        "name": "Jawa Barat I",
+        "seats": 7
+      },
+      {
+        "name": "Jawa Barat II",
+        "seats": 10
+      },
+      {
+        "name": "Jawa Barat III",
+        "seats": 9
+      },
+      {
+        "name": "Jawa Barat IV",
+        "seats": 6
+      },
+      {
+        "name": "Jawa Barat V",
+        "seats": 9
+      },
+      {
+        "name": "Jawa Barat VI",
+        "seats": 6
+      },
+      {
+        "name": "Jawa Barat VII",
+        "seats": 10
+      },
+      {
+        "name": "Jawa Barat VIII",
+        "seats": 9
+      },
+      {
+        "name": "Jawa Barat IX",
+        "seats": 8
+      },
+      {
+        "name": "Jawa Barat X",
+        "seats": 7
+      },
+      {
+        "name": "Jawa Barat XI",
+        "seats": 10
+      }
+    ]
+  },
+  {
+    "name": "Jawa Tengah",
+    "seats": 77,
+    "dapil_count": 10,
+    "dapils": [
+      {
+        "name": "Jawa Tengah I",
+        "seats": 8
+      },
+      {
+        "name": "Jawa Tengah II",
+        "seats": 7
+      },
+      {
+        "name": "Jawa Tengah III",
+        "seats": 9
+      },
+      {
+        "name": "Jawa Tengah IV",
+        "seats": 7
+      },
+      {
+        "name": "Jawa Tengah V",
+        "seats": 8
+      },
+      {
+        "name": "Jawa Tengah VI",
+        "seats": 8
+      },
+      {
+        "name": "Jawa Tengah VII",
+        "seats": 7
+      },
+      {
+        "name": "Jawa Tengah VIII",
+        "seats": 8
+      },
+      {
+        "name": "Jawa Tengah IX",
+        "seats": 8
+      },
+      {
+        "name": "Jawa Tengah X",
+        "seats": 7
+      }
+    ]
+  },
+  {
+    "name": "Jawa Timur",
+    "seats": 87,
+    "dapil_count": 11,
+    "dapils": [
+      {
+        "name": "Jawa Timur I",
+        "seats": 10
+      },
+      {
+        "name": "Jawa Timur II",
+        "seats": 7
+      },
+      {
+        "name": "Jawa Timur III",
+        "seats": 7
+      },
+      {
+        "name": "Jawa Timur IV",
+        "seats": 8
+      },
+      {
+        "name": "Jawa Timur V",
+        "seats": 8
+      },
+      {
+        "name": "Jawa Timur VI",
+        "seats": 9
+      },
+      {
+        "name": "Jawa Timur VII",
+        "seats": 8
+      },
+      {
+        "name": "Jawa Timur VIII",
+        "seats": 10
+      },
+      {
+        "name": "Jawa Timur IX",
+        "seats": 6
+      },
+      {
+        "name": "Jawa Timur X",
+        "seats": 6
+      },
+      {
+        "name": "Jawa Timur XI",
+        "seats": 8
+      }
+    ]
+  },
+  {
+    "name": "Daerah Istimewa Yogyakarta",
+    "seats": 8,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Daerah Istimewa Yogyakarta",
+        "seats": 8
+      }
+    ]
+  },
+  {
+    "name": "Banten",
+    "seats": 22,
+    "dapil_count": 3,
+    "dapils": [
+      {
+        "name": "Banten I",
+        "seats": 6
+      },
+      {
+        "name": "Banten II",
+        "seats": 6
+      },
+      {
+        "name": "Banten III",
+        "seats": 10
+      }
+    ]
+  },
+  {
+    "name": "Bali",
+    "seats": 9,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Bali",
+        "seats": 9
+      }
+    ]
+  },
+  {
+    "name": "Nusa Tenggara Barat",
+    "seats": 11,
+    "dapil_count": 2,
+    "dapils": [
+      {
+        "name": "Nusa Tenggara Barat I",
+        "seats": 3
+      },
+      {
+        "name": "Nusa Tenggara Barat II",
+        "seats": 8
+      }
+    ]
+  },
+  {
+    "name": "Nusa Tenggara Timur",
+    "seats": 13,
+    "dapil_count": 2,
+    "dapils": [
+      {
+        "name": "Nusa Tenggara Timur I",
+        "seats": 6
+      },
+      {
+        "name": "Nusa Tenggara Timur II",
+        "seats": 7
+      }
+    ]
+  },
+  {
+    "name": "Kalimantan Barat",
+    "seats": 12,
+    "dapil_count": 2,
+    "dapils": [
+      {
+        "name": "Kalimantan Barat I",
+        "seats": 8
+      },
+      {
+        "name": "Kalimantan Barat II",
+        "seats": 4
+      }
+    ]
+  },
+  {
+    "name": "Kalimantan Tengah",
+    "seats": 6,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Kalimantan Tengah",
+        "seats": 6
+      }
+    ]
+  },
+  {
+    "name": "Kalimantan Selatan",
+    "seats": 11,
+    "dapil_count": 2,
+    "dapils": [
+      {
+        "name": "Kalimantan Selatan I",
+        "seats": 6
+      },
+      {
+        "name": "Kalimantan Selatan II",
+        "seats": 5
+      }
+    ]
+  },
+  {
+    "name": "Kalimantan Timur",
+    "seats": 8,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Kalimantan Timur",
+        "seats": 8
+      }
+    ]
+  },
+  {
+    "name": "Kalimantan Utara",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Kalimantan Utara",
+        "seats": 3
+      }
+    ]
+  },
+  {
+    "name": "Sulawesi Utara",
+    "seats": 6,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Sulawesi Utara",
+        "seats": 6
+      }
+    ]
+  },
+  {
+    "name": "Sulawesi Tengah",
+    "seats": 7,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Sulawesi Tengah",
+        "seats": 7
+      }
+    ]
+  },
+  {
+    "name": "Sulawesi Selatan",
+    "seats": 24,
+    "dapil_count": 3,
+    "dapils": [
+      {
+        "name": "Sulawesi Selatan I",
+        "seats": 8
+      },
+      {
+        "name": "Sulawesi Selatan II",
+        "seats": 9
+      },
+      {
+        "name": "Sulawesi Selatan III",
+        "seats": 7
+      }
+    ]
+  },
+  {
+    "name": "Sulawesi Barat",
+    "seats": 4,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Sulawesi Barat",
+        "seats": 4
+      }
+    ]
+  },
+  {
+    "name": "Sulawesi Tenggara",
+    "seats": 6,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Sulawesi Tenggara",
+        "seats": 6
+      }
+    ]
+  },
+  {
+    "name": "Gorontalo",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Gorontalo",
+        "seats": 3
+      }
+    ]
+  },
+  {
+    "name": "Maluku",
+    "seats": 4,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Maluku",
+        "seats": 4
+      }
+    ]
+  },
+  {
+    "name": "Maluku Utara",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Maluku Utara",
+        "seats": 3
+      }
+    ]
+  },
+  {
+    "name": "Papua",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Papua",
+        "seats": 3
+      }
+    ]
+  },
+  {
+    "name": "Papua Selatan",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Papua Selatan",
+        "seats": 3
+      }
+    ]
+  },
+  {
+    "name": "Papua Tengah",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Papua Tengah",
+        "seats": 3
+      }
+    ]
+  },
+  {
+    "name": "Papua Pegunungan",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Papua Pegunungan",
+        "seats": 3
+      }
+    ]
+  },
+  {
+    "name": "Papua Barat",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Papua Barat",
+        "seats": 3
+      }
+    ]
+  },
+  {
+    "name": "Papua Barat Daya",
+    "seats": 3,
+    "dapil_count": 1,
+    "dapils": [
+      {
+        "name": "Papua Barat Daya",
+        "seats": 3
+      }
+    ]
+  }
+]

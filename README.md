@@ -1,315 +1,143 @@
-# 🏛️ DPR AI Simulator
+# Ruang Sidang AI
 
-![DPR AI Simulator](assets/project_header.png)
+![Ruang Sidang AI](assets/project_header.png)
 
-**Simulasi berbasis AI untuk proses Dewan Perwakilan Rakyat (DPR) Indonesia**
+**A 580-seat AI parliament that deliberates citizen aspirations.**
 
-Proyek eksperimen untuk mensimulasikan fungsi DPR menggunakan AI agents, menunjukkan potensi efisiensi dibandingkan dengan sistem konvensional yang menghabiskan triliunan rupiah APBN setiap tahunnya.
+Ruang Sidang AI is a Streamlit simulation of Indonesia's DPR. A citizen aspiration is routed by a fictional Badan Aspirasi Masyarakat (BAM) to the relevant commission, a balanced nine-person committee is selected from a 580-member roster, and the committee deliberates it turn by turn. You can click any seat in the hemicycle to inspect that member, follow the live debate, read the decision and follow-up plan, audit the result, and download the full dossier.
 
-## 🎯 Tujuan Proyek
+> **Synthetic simulation.** All names, personas, and party dynamics are fictional. This is not DPR RI, and its output has no legal force. Budget figures are indicative ranges with assumptions, not official numbers.
 
-Proyek ini mensimulasikan 3 fungsi utama DPR dalam menangani aspirasi rakyat melalui pipeline AI multi-tahap:
+## Why this rebuild
 
-1. **Menyerap (Absorb)** - AI agents menyerap dan memahami aspirasi dari perspektif berbagai anggota DPR dengan latar belakang, fraksi, dan daerah pemilihan yang berbeda
-2. **Menghimpun (Compile)** - Mengagregasi dan mengkompilasi tanggapan dari banyak anggota menjadi konsensus kolektif
-3. **Diskusi Council (Council Discussion)** - Mensimulasikan deliberasi parlemen antar anggota DPR yang relevan, menunjukkan dinamika fraksi dan pembentukan konsensus
-4. **Menindaklanjuti (Follow-up)** - Menentukan langkah konkret tindak lanjut, termasuk komisi penanggung jawab, timeline, estimasi anggaran, dan pihak-pihak yang perlu dilibatkan
+The previous version was a Gradio prototype that generated up to 575 generic members and simulated the entire council debate in **one LLM call**. The result read like a template and the UI could not show a real chamber. This rebuild:
 
-## ✨ Fitur Utama
+- replaces Gradio with Streamlit and native theming;
+- replaces the generic member list with the **real 2024 DPR composition** (580 seats, 8 factions, 13 commissions, 38 provinces, 84 dapil);
+- activates only the relevant **N-1 members + 1 committee chair** per agenda (default 8 + 1);
+- runs the debate **turn by turn**, so later speakers see and answer earlier speakers;
+- uses **GPT-6 Luna** with reasoning effort `None / Low / Medium / High`;
+- replaces hand-written JSON parsing with Pydantic structured outputs;
+- adds a transparent audit, token/call metrics, and a Markdown dossier.
 
-- **Interface Gradio Interaktif** - Web UI modern untuk input aspirasi dan visualisasi hasil pemrosesan
-- **Simulasi Multi-Agent** - Setiap anggota DPR disimulasikan sebagai AI agent independen dengan karakteristik unik
-- **Pemrosesan Paralel dengan Batching** - Efisien memproses puluhan hingga ratusan agent secara bersamaan
-- **Pelacakan Biaya Real-time** - Monitoring biaya API OpenAI untuk setiap tahap pemrosesan
-- **AI Council Personas** - Anggota DPR memiliki "jiwa" (persona) sesuai ideologi fraksi (Nasionalis, Agamis, Karya, dll) dan memberikan tanggapan lisan (quote) yang natural.
-- **Support 13 Komisi (2024-2029)** - Integrasi penuh dengan bidang tugas 13 Komisi DPR RI untuk filtering relevansi yang akurat.
-- **Visualisasi Data Komprehensif** - Tabel interaktif menampilkan anggota DPR, relevansi, sikap (sentiment), tanggapan awal, dan partisipasi dalam diskusi council.
-- **Council Discussion (NEW!)** - Mensimulasikan deliberasi parlemen antar anggota DPR dengan dinamika fraksi, debat multi-putaran, dan pembentukan konsensus.
-- **Konfigurasi Fleksibel** - Pengaturan model, jumlah anggota, dan parameter lainnya melalui environment variables.
+## Features
 
-## 🚀 Instalasi dan Penggunaan
+- **580-seat hemicycle** with party-proportional seating, active-participant rings, speaker pulse, and click-to-inspect profiles.
+- **BAM routing** from category to primary and secondary commissions.
+- **Balanced committee selection**: government/opposition quotas, two women, two expertise matches, two affected-province members, secondary-commission representation when relevant, and a visible selection reason for every member.
+- **Turn-by-turn deliberation**: eight parallel openings, a secretariat briefing, a two-round debate with named rebuttals, and a chair who opens and closes the hearing.
+- **Decision, follow-up, and verification**: consensus level, faction positions, minority notes, mechanism, timeline, success indicators, budget range + assumptions, stakeholders, risks, and a groundedness audit.
+- **Transparency**: per-stage calls, tokens, duration, estimated USD cost using GPT-6 Luna standard rates, and an editable illustrative human baseline.
+- **Dossier export**: one Markdown file with agenda, participants, transcript, decision, follow-up, audit, and metrics.
+- **Session-only archive** with reopen and download.
+- **Native light/dark theme**: parchment, navy, and brass; Fraunces, Plus Jakarta Sans, and IBM Plex Mono.
 
-### Prasyarat
+## Quickstart
 
-- Python 3.12 atau lebih tinggi
-- [uv](https://github.com/astral-sh/uv) - Python package manager (direkomendasikan)
-- OpenAI API key
-
-### Langkah Instalasi
+Requirements: Python 3.14+, [uv](https://github.com/astral-sh/uv), and an OpenAI API key.
 
 ```bash
-# Clone repository
-git clone https://github.com/yourusername/dpr-simulator.git
-cd dpr-simulator
-
-# Install dependencies menggunakan uv
 uv sync
 ```
 
-> **Catatan:** Aplikasi ini tidak menggunakan file `.env`. API key OpenAI dimasukkan langsung melalui interface Gradio saat menjalankan aplikasi untuk keamanan.
+Create `.env` in the project root:
 
-### Menjalankan Aplikasi
+```dotenv
+OPENAI_API_KEY=sk-...
+# Optional overrides. Defaults are GPT-6 Luna standard rates:
+# OPENAI_PRICE_INPUT_PER_1M=0.10
+# OPENAI_PRICE_OUTPUT_PER_1M=0.50
+```
+
+Run:
 
 ```bash
-# Jalankan dengan uv
-uv run python main.py
-
-# Atau aktifkan virtual environment terlebih dahulu
-.venv\Scripts\activate   # Windows
-source .venv/bin/activate  # Linux/Mac
-
-# Kemudian jalankan
-python main.py
+uv run streamlit run streamlit_app.py
 ```
 
-Aplikasi Gradio akan tersedia di `http://127.0.0.1:7860`
+Open `http://localhost:8501`.
 
-## 📁 Struktur Proyek
+The app boots without a key: the chamber, roster, archive, and methodology stay browsable, but the run button is blocked with setup guidance.
+
+## How a session works
+
+| Stage | Actor | Calls |
+|---|---|---|
+| BAM routing | deterministic | 0 |
+| Committee selection | deterministic | 0 |
+| Menyerap (absorb) | N-1 members in batches of 4 (default 8) | N-1 |
+| Menghimpun (compile) | secretariat | 1 |
+| Pembukaan | committee chair | 1 |
+| Deliberasi putaran 1 | 8 opening statements | 0 extra |
+| Deliberasi putaran 2 | up to 6 sequential rebuttals | 5–6 |
+| Penutupan | committee chair | 1 |
+| Rumusan | chair/rapporteur | 1 |
+| Tindak lanjut | chair/rapporteur | 1 |
+| Verifikasi | secretariat | 1 |
+
+Default: **9 participants, 2 rounds, 20 model calls**. With 1 round: 14 calls. With 12 participants and 2 rounds: 23 calls.
+
+The UI estimates calls before you run. Absorb calls run in parallel batches; debate turns run sequentially so each speaker sees the transcript so far.
+
+## Model and effort
+
+- Model: `gpt-6-luna` only, no temperature, `max_completion_tokens=8192`.
+- Effort: `None`, `Low`, `Medium`, `High`; default `Medium`.
+- Administrative stages (compile, verify) use `None`/`Low`.
+- Deliberation, decision, and follow-up use your selected effort.
+- The key is read from `.env` or Streamlit secrets and is never logged or rendered.
+- Cost defaults to OpenAI’s standard GPT-6 Luna rates: **$0.10 / 1M input** and **$0.50 / 1M output** (verified 2026-12-12, below 272K context). Override with the two env vars above. Source: <https://developers.openai.com/api/docs/models/gpt-6-luna>.
+
+## Project structure
 
 ```
-dpr-simulator/
-├── src/
-│   ├── __init__.py
-│   ├── config/
-│   │   ├── __init__.py
-│   │   └── settings.py          # Manajemen konfigurasi aplikasi
-│   ├── models/
-│   │   ├── __init__.py
-│   │   ├── dpr_member.py        # Model data anggota DPR
-│   │   ├── aspirasi.py          # Model data aspirasi rakyat
-│   │   └── responses.py         # Model respons untuk setiap tahap pipeline
-│   ├── core/
-│   │   ├── __init__.py
-│   │   ├── simulator.py         # Orchestrator utama simulator
-│   │   ├── member_factory.py    # Factory untuk membuat anggota DPR
-│   │   └── agents/
-│   │       ├── __init__.py
-│   │       ├── base.py                       # Base class untuk semua agent
-│   │       ├── absorb_agent.py               # Agent tahap 1: Menyerap
-│   │       ├── compile_agent.py              # Agent tahap 2: Menghimpun
-│   │       ├── council_discussion_agent.py   # Agent tahap 3: Diskusi Council
-│   │       └── followup_agent.py             # Agent tahap 4: Menindaklanjuti
-│   └── ui/
-│       ├── __init__.py
-│       └── app.py               # Gradio web interface
-├── main.py                      # Entry point aplikasi
-├── pyproject.toml               # Konfigurasi proyek dan dependencies
-└── README.md
+streamlit_app.py              # page config, sidebar, header, navigation
+app_pages/                    # thin page wrappers
+dpr_sim/
+  config.py                   # paths, constants, secret lookup
+  models.py                   # GPT-6 Luna factory and effort policy
+  domain.py                   # Pydantic models
+  commissions.py              # commission data and category routing
+  roster.py                   # deterministic 580-member roster
+  selection.py                # BAM routing, committee, debate speakers
+  prompts.py                  # all prompt text
+  agents.py                   # structured-output stage functions
+  pipeline.py                 # event-yielding orchestration
+  metrics.py                  # tokens, duration, cost, human baseline
+  dossier.py                  # Markdown export
+  session.py                  # Streamlit session state
+  runtime.py                  # cached roster/data/model accessors
+  ui.py                       # shared presentation helpers
+  chamber.py                  # 580-seat layout + CCv2 component
+  views/                      # chamber, archive, members, method
+data/
+  factions.json               # 8 factions, seats, coalition, color
+  commissions.json            # 13 commissions + category routes
+  provinces.json              # 38 provinces, 84 dapil, real seat totals
+  examples.json               # example aspirations
+  name_bank.json              # fictional name components
+tests/                        # unit, integration, AppTest smoke
+.streamlit/config.toml        # Senayan theme
 ```
 
-## ⚙️ Konfigurasi
+## Testing
 
-**API Key:** Dimasukkan langsung melalui interface Gradio (tidak menggunakan file `.env`)
-
-**Pengaturan Lainnya:** Dapat dikonfigurasi melalui environment variables (opsional):
-
-| Variable                    | Default        | Deskripsi                             |
-| --------------------------- | -------------- | ------------------------------------- |
-| `OPENAI_MODEL`              | `gpt-4.1-nano` | Model OpenAI yang digunakan           |
-| `PROMPT_COST_PER_1K`        | `0.0001`       | Biaya per 1k prompt tokens (USD)      |
-| `COMPLETION_COST_PER_1K`    | `0.0004`       | Biaya per 1k completion tokens (USD)  |
-| `DEFAULT_MEMBER_COUNT`      | `50`           | Jumlah default anggota DPR            |
-| `BATCH_SIZE`                | `10`           | Ukuran batch untuk pemrosesan paralel |
-| `RATE_LIMIT_DELAY`          | `1.0`          | Delay antar batch (detik)             |
-| `GRADIO_SERVER_NAME`        | `127.0.0.1`    | Host server Gradio                    |
-| `GRADIO_SERVER_PORT`        | `7860`         | Port server Gradio                    |
-| `GRADIO_SHARE`              | `False`        | Share aplikasi secara publik          |
-| `COUNCIL_DISCUSSION_ROUNDS` | `2`            | Jumlah putaran diskusi council        |
-
-## 💰 Estimasi Biaya
-
-Menggunakan model `gpt-4.1-nano`:
-
-**Formula: Total API Calls = N + 3**
-
-Dimana **N** = sample size (jumlah anggota DPR yang memproses aspirasi)
-
-**Rincian 4 Tahap:**
-
-1. **Menyerap (Absorb):** N API calls - setiap anggota menganalisis aspirasi secara independen
-2. **Menghimpun (Compile):** 1 API call - agregasi konsensus dari semua anggota
-3. **Diskusi Council:** 1 API call - simulasi deliberasi parlemen antar anggota
-4. **Menindaklanjuti (Follow-up):** 1 API call - generate action plan lengkap
-
-**Estimasi Biaya:**
-
-| Sample Size | Stage 1 | Stage 2 | Stage 3 | Stage 4 | **Total API Calls** | **Estimasi Biaya** |
-| ----------- | ------- | ------- | ------- | ------- | ------------------- | ------------------ |
-| 20 anggota  | 20      | 1       | 1       | 1       | **23**              | ~$0.002-0.005      |
-| 50 anggota  | 50      | 1       | 1       | 1       | **53**              | ~$0.005-0.01       |
-| 100 anggota | 100     | 1       | 1       | 1       | **103**             | ~$0.01-0.02        |
-| 575 anggota | 575     | 1       | 1       | 1       | **578**             | ~$0.05-0.10        |
-
-Bandingkan dengan anggaran DPR aktual: **~Rp 5 Triliun/tahun**!
-
-## 🔧 Tech Stack
-
-- **LangChain** (v1.2.7+) - Framework orkestrasi LLM
-- **LangChain OpenAI** (v1.1.7+) - Integrasi OpenAI dengan LangChain
-- **OpenAI** (v2.16.0+) - Provider model bahasa
-- **Gradio** (v6.4.0+) - Framework UI web modern untuk Python
-- **Pydantic** (v2.12.5+) - Validasi data dan settings management
-- **uv** - Python package manager yang cepat
-
-## 📝 Contoh Penggunaan Programmatic
-
-Selain menggunakan Gradio UI, Anda juga dapat menggunakan simulator secara programmatic:
-
-```python
-import asyncio
-from src.core import DPRSimulator
-from src.models import Aspirasi
-from datetime import datetime
-
-async def main():
-    # Inisialisasi simulator
-    simulator = DPRSimulator(api_key="sk-your-api-key")
-
-    # Buat anggota DPR (50 anggota dengan berbagai fraksi dan daerah)
-    simulator.create_members(50)
-
-    # Buat aspirasi rakyat
-    aspirasi = Aspirasi(
-        id=1,
-        source="Jawa Barat",
-        category="Pendidikan",
-        content="Penambahan dana BOS untuk sekolah terpencil di daerah pegunungan",
-        priority="Tinggi",
-        timestamp=datetime.now(),
-    )
-
-    # Proses melalui pipeline lengkap
-    result = await simulator.process_aspirasi(
-        aspirasi,
-        sample_size=20  # Gunakan 20 anggota yang paling relevan
-    )
-
-    # Tampilkan hasil
-    print(result.summary())
-    print(f"\nTotal biaya pemrosesan: ${result.total_cost_usd:.6f}")
-    print(f"Anggota yang merespons: {result.simulation_details.anggota_merespons}")
-    print(f"Komisi penanggung jawab: {result.tindak_lanjut.komisi_penanggung_jawab}")
-    print(f"Timeline: {result.tindak_lanjut.timeline}")
-
-    # Tampilkan hasil diskusi council (jika ada)
-    if result.council_discussion and result.council_discussion.status == "success":
-        print(f"\n=== Diskusi Council ===")
-        print(f"Konsensus: {result.council_discussion.konsensus}")
-        print(f"Rekomendasi Kolektif: {result.council_discussion.rekomendasi_kolektif}")
-        print(f"\nPosisi Fraksi:")
-        for fraksi, posisi in result.council_discussion.posisi_fraksi.items():
-            print(f"  - {fraksi}: {posisi}")
-
-asyncio.run(main())
+```bash
+uv run pytest
+uv run ruff check .
 ```
 
-## 🏗️ Arsitektur Pipeline
+The suite covers the exact 580-seat roster, a **4,256-case committee property test** across every category/province/size, structured-output retries, pipeline event order and failure paths (including interrupted runs and absorb exceptions), session state, dossier rendering, chamber layout, and AppTest flows for profiles, errors, and boundaries.
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant Gradio UI
-    participant DPRSimulator
-    participant MemberFactory
-    participant AbsorbAgent
-    participant CompileAgent
-    participant FollowUpAgent
-    participant OpenAI API
+## Limitations
 
-    Note over User,OpenAI API: Fase Inisialisasi
-    User->>Gradio UI: Konfigurasi jumlah anggota DPR
-    Gradio UI->>DPRSimulator: create_members(count)
-    DPRSimulator->>MemberFactory: Buat anggota DPR
-    MemberFactory-->>DPRSimulator: List[DPRMember] (50-575 anggota)
-    DPRSimulator-->>Gradio UI: Anggota DPR siap
+- Single-browser sessions; no authentication or database. Use the dossier download to keep a record.
+- All personas are fictional; no real politician is impersonated.
+- Model output can vary. The verifier flags unsupported claims but cannot guarantee correctness.
+- Budget figures are indicative ranges with assumptions.
+- No token streaming; stage and statement progress stream instead.
+- The app is a simulation, not a legislative drafting tool.
 
-    Note over User,OpenAI API: Fase Pemrosesan Aspirasi
-    User->>Gradio UI: Submit aspirasi rakyat
-    Gradio UI->>DPRSimulator: process_aspirasi(aspirasi, sample_size)
+## Reference
 
-    Note over DPRSimulator,OpenAI API: Tahap 1: Menyerap (Absorpsi)
-    DPRSimulator->>DPRSimulator: Filter anggota relevan
-    loop Batch Processing (10 anggota/batch)
-        DPRSimulator->>AbsorbAgent: invoke(member, aspirasi)
-        AbsorbAgent->>OpenAI API: Analisis dari perspektif anggota
-        OpenAI API-->>AbsorbAgent: Tingkat relevansi + poin kunci
-        AbsorbAgent-->>DPRSimulator: AbsorpsiResponse
-    end
-    DPRSimulator->>Gradio UI: Update: X anggota merespons
-
-    Note over DPRSimulator,OpenAI API: Tahap 2: Menghimpun (Kompilasi)
-    DPRSimulator->>CompileAgent: invoke(all_responses)
-    CompileAgent->>OpenAI API: Agregasi konsensus dari semua anggota
-    OpenAI API-->>CompileAgent: Ringkasan + tema utama + fraksi
-    CompileAgent-->>DPRSimulator: KompilasiResponse
-    DPRSimulator->>Gradio UI: Update: Kompilasi selesai
-
-    Note over DPRSimulator,OpenAI API: Tahap 3: Diskusi Council
-    DPRSimulator->>CouncilDiscussionAgent: invoke(aspirasi, responses, members)
-    CouncilDiscussionAgent->>OpenAI API: Simulasi deliberasi parlemen
-    OpenAI API-->>CouncilDiscussionAgent: Diskusi multi-putaran + konsensus
-    CouncilDiscussionAgent-->>DPRSimulator: CouncilDiscussionResponse
-    DPRSimulator->>Gradio UI: Update: Diskusi council selesai
-
-    Note over DPRSimulator,OpenAI API: Tahap 4: Menindaklanjuti
-    DPRSimulator->>FollowUpAgent: invoke(kompilasi, aspirasi)
-    FollowUpAgent->>OpenAI API: Generate action plan konkret
-    OpenAI API-->>FollowUpAgent: Langkah + timeline + anggaran + pihak terlibat
-    FollowUpAgent-->>DPRSimulator: TindakLanjutResponse
-
-    DPRSimulator-->>Gradio UI: PipelineResult (lengkap)
-    Gradio UI-->>User: Tampilkan hasil + visualisasi + biaya
-```
-
-**Alur Pemrosesan:**
-
-### 1. Tahap Absorpsi (Menyerap)
-
-- Setiap anggota DPR (AI agent) menganalisis aspirasi dari perspektif mereka
-- Sistem memfilter anggota yang relevan berdasarkan keahlian dan daerah pemilihan
-- Pemrosesan paralel dalam batch (default: 10 anggota per batch)
-- Menentukan tingkat relevansi: Tinggi/Sedang/Rendah (Prioritas: Komisi > Dapil)
-- Mengidentifikasi poin-poin kunci dan memberikan rekomendasi awal
-- **Menghasilkan Output Persona:**
-  - **Sikap (Sentiment):** Positif/Negatif/Netral/Kritis
-  - **Tanggapan Lisan (Quote):** Statement politik sesuai gaya fraksi
-- **Output:** `AbsorpsiResponse` untuk setiap anggota
-
-### 2. Tahap Kompilasi (Menghimpun)
-
-- Mengagregasi semua tanggapan anggota menjadi satu konsensus
-- Mengidentifikasi tema utama yang muncul dari berbagai perspektif
-- Mencatat fraksi-fraksi politik yang terlibat
-- Menghitung statistik partisipasi (jumlah anggota, distribusi relevansi)
-- **Output:** `KompilasiResponse` dengan ringkasan kolektif dan rekomendasi tindak lanjut
-
-### 3. Tahap Diskusi Council (Council Discussion)
-
-- Mensimulasikan deliberasi parlemen antar anggota DPR yang relevan
-- Anggota menyampaikan posisi dan argumen sesuai ideologi fraksi mereka
-- Terjadi debat multi-putaran dengan tanggapan antar anggota
-- Menunjukkan dinamika fraksi (koalisi vs oposisi)
-- Membentuk konsensus atau mengidentifikasi deadlock
-- Menghasilkan rekomendasi kolektif berdasarkan hasil diskusi
-- **Output:** `CouncilDiscussionResponse` dengan transkrip diskusi, posisi fraksi, dan tingkat konsensus
-
-### 4. Tahap Tindak Lanjut (Menindaklanjuti)
-
-- Menentukan langkah-langkah konkret tindak lanjut berdasarkan kompilasi dan diskusi council
-- Menetapkan komisi DPR yang bertanggung jawab
-- Membuat timeline realistis untuk implementasi
-- Menentukan mekanisme (RDP/Hearing/Kunjungan Kerja/dll)
-- Mengestimasi anggaran dengan rincian per item dan sumber dana
-- Menetapkan indikator keberhasilan yang terukur
-- Mengidentifikasi pihak-pihak yang perlu dilibatkan (Kementerian, Pemda, LSM, dll)
-- **Output:** `TindakLanjutResponse` dengan action plan lengkap dan terstruktur
-
-## 🤝 Kontribusi
-
-Kontribusi sangat diterima! Silakan submit Pull Request atau buka Issue untuk diskusi fitur baru.
-
-## 📄 Lisensi
-
-MIT License - bebas digunakan untuk keperluan riset dan edukasi.
-
----
+The Streamlit engineering patterns (composition root, package + views split, native theming, AppTest coverage, runtime/session separation) follow the `reference_revamp_3/` workbench. The visual identity, domain model, and agent pipeline are specific to Ruang Sidang AI.

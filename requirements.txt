@@ -1,6 +1,0 @@
-langchain
-langchain-core
-langchain-openai
-openai
-pydantic
-pydantic-settings

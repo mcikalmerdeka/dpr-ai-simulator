@@ -1,0 +1,66 @@
+[
+  {
+    "id": "PDI-P",
+    "name": "PDI-P",
+    "seats": 110,
+    "coalition": "Oposisi",
+    "ideology": "Nasionalis kerakyatan, fokus pada perlindungan sosial dan kedaulatan rakyat.",
+    "color": "#C8102E"
+  },
+  {
+    "id": "Golkar",
+    "name": "Golkar",
+    "seats": 102,
+    "coalition": "Pemerintah",
+    "ideology": "Karya dan pembangunan, teknokratis, pro-stabilitas dan investasi.",
+    "color": "#E0B000"
+  },
+  {
+    "id": "Gerindra",
+    "name": "Gerindra",
+    "seats": 86,
+    "coalition": "Pemerintah",
+    "ideology": "Nasionalis tegas, fokus pada pertahanan, pangan, energi, dan kemandirian.",
+    "color": "#8C2F1F"
+  },
+  {
+    "id": "NasDem",
+    "name": "NasDem",
+    "seats": 69,
+    "coalition": "Pemerintah",
+    "ideology": "Restorasi Indonesia, perubahan institusional, dan gagasan baru.",
+    "color": "#1B7F8C"
+  },
+  {
+    "id": "PKB",
+    "name": "PKB",
+    "seats": 68,
+    "coalition": "Pemerintah",
+    "ideology": "Nasionalis-religius berbasis pesantren, kesejahteraan desa dan umat.",
+    "color": "#2E7D32"
+  },
+  {
+    "id": "PKS",
+    "name": "PKS",
+    "seats": 53,
+    "coalition": "Oposisi",
+    "ideology": "Islam progresif, kritis terhadap kebijakan pemerintah, layanan publik dan moralitas.",
+    "color": "#E07B00"
+  },
+  {
+    "id": "PAN",
+    "name": "PAN",
+    "seats": 48,
+    "coalition": "Pemerintah",
+    "ideology": "Nasionalis-religius modernis, pro-pasar dan reformis.",
+    "color": "#1E5AA8"
+  },
+  {
+    "id": "Demokrat",
+    "name": "Demokrat",
+    "seats": 44,
+    "coalition": "Pemerintah",
+    "ideology": "Nasionalis-religius, pertumbuhan berkeadilan dan stabilitas politik.",
+    "color": "#5A8FCC"
+  }
+]
